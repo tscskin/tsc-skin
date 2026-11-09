@@ -488,6 +488,11 @@ header{
 .clinic-opt:hover span{border-color:var(--accent)}
 .clinic-opt input:checked + span{border-color:var(--accent);background:var(--accent-mist)}
 .clinic-opt input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.clinic-or{display:flex;align-items:center;gap:12px;margin:4px 0 0;
+  font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.clinic-or::before,.clinic-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.virtual-note{display:none;margin-top:12px;line-height:1.5}
+.virtual-note.show{display:block}
 .check{display:flex;align-items:flex-start;gap:9px;font-size:15px;color:var(--ink);
   text-transform:none;letter-spacing:0;font-weight:400;cursor:pointer}
 .check input{width:auto;accent-color:var(--accent);margin-top:3px;transform:scale(1.15)}
@@ -724,9 +729,10 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
 
     <form id="enqForm" novalidate>
       <div class="fstep active" data-step="1">
-        <div class="field"><label>Which clinic would you like to attend? <span class="req">*</span></label>
-          <div class="clinic-choice" id="clinicChoice"></div></div>
-        <p class="ferror" id="err0">Please choose a clinic to continue.</p>
+        <div class="field"><label>Where would you like to be seen? <span class="req">*</span></label>
+          <div class="clinic-choice" id="clinicChoice"></div>
+          <div class="hint virtual-note" id="virtualNote"></div></div>
+        <p class="ferror" id="err0">Please choose a clinic or a video consultation to continue.</p>
         <div class="fnav"><span></span><button type="button" class="btn" data-next="2">Next <span class="arr">&rarr;</span></button></div>
       </div>
 
@@ -822,7 +828,7 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
       <div class="fstep" data-step="5">
         <div class="field">
           <label class="check consent"><input type="checkbox" id="fTerms">
-            <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">terms &amp; conditions</a> and have read the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>. <span class="req">*</span></span></label>
+            <span>I agree to the <a href='/terms' rel='noopener' target='_blank'>terms &amp; conditions</a> and have read the <a href='/privacy' rel='noopener' target='_blank'>privacy notice</a>. <span class="req">*</span></span></label>
         </div>
         <div class="field">
           <label class="check consent"><input type="checkbox" id="fMarketing">
@@ -848,7 +854,7 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
   <div class="cookie-inner">
     <p class="cookie-text">We use cookies to understand how visitors use our website, so we can
       improve it. These are optional &mdash; the site works without them. See our
-      <a href="privacy.html">privacy notice</a>.</p>
+      <a href='/privacy'>privacy notice</a>.</p>
     <div class="cookie-actions">
       <button type="button" class="cookie-btn ghost" id="cookieReject">Reject</button>
       <button type="button" class="cookie-btn" id="cookieAccept">Accept</button>
@@ -861,8 +867,8 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
     <img class="foot-logo" src="images/tsc-logo-white.png" alt="TSC Skin — Your Skin. Our Specialty.">
     <div class="foot-social" id="footSocial"></div>
     <div class="foot-links">
-      <a href="terms.html">Terms &amp; conditions</a>
-      <a href="privacy.html">Privacy notice</a>
+      <a href='/terms'>Terms &amp; conditions</a>
+      <a href='/privacy'>Privacy notice</a>
     </div>
     <div id="footLine"></div>
   </div>
@@ -900,6 +906,14 @@ const SITE = {
       address: "47 Station Road, Solihull B91 3RT",
       street: "Station Road", day: "Wednesdays", hours: "10am – 4pm" },
   ],
+  /* Video consultations: shown as an extra choice at the start of the
+     booking form. Edit the wording freely, or set show: false to hide it. */
+  virtual: {
+    show: true,
+    label: "Virtual",
+    name: "Video consultation",
+    note: "Your consultation takes place by video call, so there's no need to travel. If you then need a treatment, such as laser, it is arranged at one of the clinics.",
+  },
   footer: "© 2026 TSC Skin. All rights reserved.",
 
 };
@@ -1372,35 +1386,120 @@ mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => 
   }
 }));
 
-/* Clinic options mirror the clinic locations list */
+/* Clinic options mirror the clinic locations list, plus the video option */
+const VIRTUAL = SITE.virtual || {};
 document.getElementById("clinicChoice").innerHTML = SITE.locations.map((l,i) => `
   <label class="clinic-opt">
     <input type="radio" name="clinic" value="${l.city} — ${l.name}">
     <span><span class="c-city">${l.city}</span><span class="c-name">${l.name}</span></span>
-  </label>`).join("");
+  </label>`).join("") + (VIRTUAL.show ? `
+  <div class="clinic-or">or from home</div>
+  <label class="clinic-opt">
+    <input type="radio" name="clinic" value="${VIRTUAL.label} — ${VIRTUAL.name}">
+    <span><span class="c-city">${VIRTUAL.label}</span><span class="c-name">${VIRTUAL.name}</span></span>
+  </label>` : "");
+
+/* Show the short video-consultation note only when that option is picked */
+const virtualNote = document.getElementById("virtualNote");
+virtualNote.textContent = VIRTUAL.note || "";
+function syncVirtualNote(){
+  const picked = document.querySelector('input[name="clinic"]:checked');
+  const isVirtual = !!(VIRTUAL.show && picked && picked.value.startsWith(VIRTUAL.label + " —"));
+  virtualNote.classList.toggle("show", isVirtual && !!VIRTUAL.note);
+}
+document.querySelectorAll('input[name="clinic"]').forEach(r =>
+  r.addEventListener("change", syncVirtualNote));
+
+/* ---------- Booking address & Google Analytics ----------
+   The booking popup has its own web address, tscskin.com/book, so it can be
+   linked to directly (Instagram bio, emails, ads), e.g. tscskin.com/book or
+   tscskin.com/book?clinic=virtual, and shows up in Google Analytics as its own
+   page. A successfully sent enquiry shows as tscskin.com/thank-you.
+   Events sent to Google Analytics (no names, contact or health details):
+     booking_open    the popup opened
+     booking_step    a step was completed (step_number 2 to 5)
+     booking_close   the popup was closed before sending
+     generate_lead   an enquiry was sent successfully (mark as a key event)  */
+const BOOK_PATH = "/book", THANKS_PATH = "/thank-you";
+const pageTitle = document.title;
+const STEP_NAMES = ["", "where", "patient", "contact", "reason_funding", "consent"];
+let enqStep = 1, enqSent = false;
+
+function track(name, params){
+  try { if (typeof gtag === "function") gtag("event", name, params || {}); } catch(e){}
+}
+function enqSummary(){
+  const picked = document.querySelector('input[name="clinic"]:checked');
+  const where = picked ? picked.value.split(" — ")[0] : "";
+  const isVirtual = !!(VIRTUAL.show && where === VIRTUAL.label);
+  return { clinic: where || "not chosen", appointment_type: where ? (isVirtual ? "virtual" : "in_clinic") : "not chosen" };
+}
+function setPath(path, push){
+  if (location.pathname === path) return;
+  try {
+    if (push) history.pushState({ tscBook: true }, "", path);
+    else history.replaceState(history.state, "", path);   /* keeps Back-button behaviour intact */
+  } catch(e){}
+}
 
 /* Open from every booking button */
 document.querySelectorAll('a[href="#contact"].btn').forEach(a => {
   a.addEventListener("click", e => { e.preventDefault(); openEnquiry(); });
 });
-function openEnquiry(clinicCity){
+function openEnquiry(clinicCity, source){
+  const wasOpen = enqModal.classList.contains("open");
   enqModal.classList.add("open");
   document.body.style.overflow = "hidden";
   if (clinicCity){
+    const want = String(clinicCity).toLowerCase();
     const match = [...document.querySelectorAll('input[name="clinic"]')]
-      .find(r => r.value.startsWith(clinicCity));
+      .find(r => r.value.toLowerCase().startsWith(want));
     if (match) match.checked = true;
   }
+  syncVirtualNote();
   goStep(1);
+  if (wasOpen) return;
+  /* set the title first, so Analytics records the page as "Book a consultation" */
+  document.title = enqSent ? "Enquiry sent | TSC Skin" : "Book a consultation | TSC Skin";
+  if (source !== "link") setPath(BOOK_PATH, true);
+  track("booking_open", { source: source || (clinicCity ? "clinic_card" : "book_button") });
 }
-function closeEnquiry(){
+function closeEnquiry(viaBackButton){
+  if (!enqModal.classList.contains("open")) return;
   enqModal.classList.remove("open");
   document.body.style.overflow = "";
+  document.title = pageTitle;
+  if (!enqSent) track("booking_close", { step_number: enqStep, step_name: STEP_NAMES[enqStep] || "" });
+  if (viaBackButton === true) return;
+  /* step back to where the visitor was; if they arrived on /book directly, show the home address */
+  if (history.state && history.state.tscBook) history.back();
+  else setPath("/", false);
 }
-document.getElementById("enqClose").addEventListener("click", closeEnquiry);
+document.getElementById("enqClose").addEventListener("click", () => closeEnquiry());
+
+/* Phone or browser Back button closes the popup instead of leaving the site */
+window.addEventListener("popstate", () => {
+  const p = location.pathname.replace(/\/+$/, "");
+  if (p === BOOK_PATH && !enqModal.classList.contains("open")) openEnquiry(null, "link");
+  else if (p !== BOOK_PATH && p !== THANKS_PATH) closeEnquiry(true);
+});
+
+/* Called once the enquiry has definitely reached Formspree */
+function markEnquirySent(data){
+  enqSent = true;
+  document.title = "Enquiry sent | TSC Skin";
+  setPath(THANKS_PATH, false);
+  const s = enqSummary();
+  track("generate_lead", {
+    clinic: s.clinic,
+    appointment_type: s.appointment_type,
+    funding: data.funding === "Private insurance" ? "insured" : "self_funded",
+  });
+}
 
 /* Step navigation */
 function goStep(n){
+  enqStep = n;
   document.querySelectorAll(".fstep").forEach(s =>
     s.classList.toggle("active", s.dataset.step == n));
   document.querySelectorAll("#enqProgress span").forEach((p,i) =>
@@ -1446,6 +1545,8 @@ document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click"
     if (!funding || !reason || !msg || !insurerOk){
       document.getElementById("err3").classList.add("show"); return; }
   }
+  if (next === 2) track("booking_step", { step_number: 2, step_name: "patient", ...enqSummary() });
+  else track("booking_step", { step_number: next, step_name: STEP_NAMES[next] || "" });
   goStep(next);
 }));
 document.querySelectorAll("[data-back]").forEach(b =>
@@ -1502,6 +1603,7 @@ enqForm.addEventListener("submit", async e => {
       });
       if (res.ok){
         showEnqSuccess();
+        markEnquirySent(data);
       } else {
         let detail = "";
         try {
@@ -1544,6 +1646,17 @@ function showEnqSuccess(){
   document.getElementById("enqSub").style.display = "none";
   document.getElementById("enqSuccess").classList.add("show");
 }
+
+/* Arriving at tscskin.com/book opens the booking popup straight away.
+   ?clinic=virtual (or birmingham, solihull, shrewsbury) pre-selects a choice. */
+(function(){
+  const p = location.pathname.replace(/\/+$/, "");
+  if (p !== BOOK_PATH) return;
+  if (location.pathname !== BOOK_PATH) setPath(BOOK_PATH + location.search, false);
+  let pick = null;
+  try { pick = new URLSearchParams(location.search).get("clinic"); } catch(e){}
+  openEnquiry(pick, "link");
+})();
 </script>
 </body>
 </html>

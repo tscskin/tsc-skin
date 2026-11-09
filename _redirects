@@ -1,0 +1,7 @@
+# TSC Skin: give the booking popup its own web addresses.
+# tscskin.com/book shows the home page with the booking popup open;
+# tscskin.com/thank-you (shown after an enquiry is sent) sends refreshes back home.
+/book/images/*   /images/:splat   200
+/book/videos/*   /videos/:splat   200
+/book            /index.html      200
+/thank-you       /                302
