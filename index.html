@@ -407,6 +407,9 @@ a.svc-img{display:block}
 .svc h3 a:hover{color:var(--accent)}
 .svc-more{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:14.5px;font-weight:500;letter-spacing:.02em;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
 .svc-more .arr{transition:transform .22s}
+.svc-links{list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;padding:0}
+.svc-links a{font-size:14.5px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.svc-links a:hover{color:var(--accent-deep)}
 .svc-more:hover .arr{transform:translateX(4px)}
 
 /* ---------- reviews ---------- */
@@ -749,7 +752,7 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
     <nav class="nav-side left" aria-label="Main menu left">
       <div class="nav-drop">
         <a href="#services" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Services<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav-drop-menu" id="svcDrop"><!--pre--><a href="#svc-laser-dermatology">Laser Dermatology</a><a href="#svc-acne">Acne</a><a href="#svc-medical-dermatology">Medical Dermatology</a><a href="/mole-checks-and-removal">Mole Checks &amp; Skin Cancer Screening</a><a href="#svc-removal-of-skin-lesions">Removal of Skin Lesions</a><a href="#svc-paediatric-dermatology">Paediatric Dermatology</a><a href="#svc-hair-loss">Hair Loss</a><a href="#svc-anti-ageing-treatments">Anti-Ageing Treatments</a><a href="#svc-scarring">Scarring</a><!--/pre--></div>
+        <div class="nav-drop-menu" id="svcDrop"><!--pre--><a href="#svc-laser-dermatology">Laser Dermatology</a><a href="#svc-acne">Acne</a><a href="#svc-medical-dermatology">Medical Dermatology</a><a href="/mole-checks-and-removal">Mole Checks &amp; Skin Cancer Screening</a><a href="#svc-removal-of-skin-lesions">Removal of Skin Lesions</a><a href="/paediatric-dermatology">Paediatric Dermatology</a><a href="#svc-hair-loss">Hair Loss</a><a href="/anti-ageing-treatments">Anti-Ageing Treatments</a><a href="#svc-scarring">Scarring</a><!--/pre--></div>
       </div>
       <a href="#about">About</a>
       <a href="#reviews">Reviews</a>
@@ -781,7 +784,7 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
           stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
-    <div class="mm-sub" id="svcSub"><!--pre--><a href="#svc-laser-dermatology">Laser Dermatology</a><a href="#svc-acne">Acne</a><a href="#svc-medical-dermatology">Medical Dermatology</a><a href="/mole-checks-and-removal">Mole Checks &amp; Skin Cancer Screening</a><a href="#svc-removal-of-skin-lesions">Removal of Skin Lesions</a><a href="#svc-paediatric-dermatology">Paediatric Dermatology</a><a href="#svc-hair-loss">Hair Loss</a><a href="#svc-anti-ageing-treatments">Anti-Ageing Treatments</a><a href="#svc-scarring">Scarring</a><!--/pre--></div>
+    <div class="mm-sub" id="svcSub"><!--pre--><a href="#svc-laser-dermatology">Laser Dermatology</a><a href="#svc-acne">Acne</a><a href="#svc-medical-dermatology">Medical Dermatology</a><a href="/mole-checks-and-removal">Mole Checks &amp; Skin Cancer Screening</a><a href="#svc-removal-of-skin-lesions">Removal of Skin Lesions</a><a href="/paediatric-dermatology">Paediatric Dermatology</a><a href="#svc-hair-loss">Hair Loss</a><a href="/anti-ageing-treatments">Anti-Ageing Treatments</a><a href="#svc-scarring">Scarring</a><!--/pre--></div>
     <a href="#about">About</a>
     <a href="#reviews">Reviews</a>
     <a href="#social">Social media</a>
@@ -835,14 +838,17 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
   <div class="svc" id="svc-laser-dermatology">
     <div class="svc-img"><img src="images/svc-laser.jpg" alt="Laser Dermatology" loading="lazy"></div>
     <h3>Laser Dermatology</h3><p>Advanced laser treatment for redness, thread veins, pigmentation, sun damage and skin texture.</p>
+    <ul class="svc-links"><li><a href="/laser-resurfacing">CO2 and UltraClear resurfacing</a></li><li><a href="/thread-veins">Red thread veins</a></li></ul>
   </div>
   <div class="svc" id="svc-acne">
     <div class="svc-img"><img src="images/svc-acne.jpg" alt="Acne" loading="lazy"></div>
     <h3>Acne</h3><p>Consultant-led diagnosis and treatment of acne at every stage, including prescription therapies and scarring.</p>
+    <ul class="svc-links"><li><a href="/acne-scarring">Acne scarring</a></li></ul>
   </div>
   <div class="svc" id="svc-medical-dermatology">
     <div class="svc-img"><img src="images/svc-medical.jpg" alt="Medical Dermatology" loading="lazy"></div>
     <h3>Medical Dermatology</h3><p>Expert care for rosacea, eczema, psoriasis, pigmentation and the full range of skin conditions.</p>
+    <ul class="svc-links"><li><a href="/eczema">Eczema</a></li><li><a href="/psoriasis">Psoriasis</a></li><li><a href="/rosacea">Rosacea and flushing</a></li></ul>
   </div>
   <div class="svc has-link" id="svc-mole-checks-and-skin-cancer-screening">
     <a class="svc-img" href="/mole-checks-and-removal" tabindex="-1" aria-hidden="true"><img src="images/svc-moles.jpg" alt="Mole Checks &amp; Skin Cancer Screening" loading="lazy"></a>
@@ -852,22 +858,27 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
   <div class="svc" id="svc-removal-of-skin-lesions">
     <div class="svc-img"><img src="images/svc-lesions.jpg" alt="Removal of Skin Lesions" loading="lazy"></div>
     <h3>Removal of Skin Lesions</h3><p>Safe removal of moles, cysts, skin tags, warts and other lesions, with excellent cosmetic outcomes.</p>
+    <ul class="svc-links"><li><a href="/skin-tag-removal">Skin tags</a></li><li><a href="/cyst-removal">Cysts</a></li><li><a href="/mole-checks-and-removal">Moles</a></li></ul>
   </div>
-  <div class="svc" id="svc-paediatric-dermatology">
-    <div class="svc-img"><img src="images/svc-paediatric.jpg" alt="Paediatric Dermatology" loading="lazy"></div>
-    <h3>Paediatric Dermatology</h3><p>Gentle, specialist care for children's skin, from eczema and birthmarks to viral rashes.</p>
+  <div class="svc has-link" id="svc-paediatric-dermatology">
+    <a class="svc-img" href="/paediatric-dermatology" tabindex="-1" aria-hidden="true"><img src="images/svc-paediatric.jpg" alt="Paediatric Dermatology" loading="lazy"></a>
+    <h3><a href="/paediatric-dermatology">Paediatric Dermatology</a></h3><p>Gentle, specialist care for children's skin, from eczema and birthmarks to viral rashes.</p>
+    <a class="svc-more" href="/paediatric-dermatology">Children's skin <span class="arr">→</span></a>
   </div>
   <div class="svc" id="svc-hair-loss">
     <div class="svc-img"><img src="images/svc-hair.jpg" alt="Hair Loss" loading="lazy"></div>
     <h3>Hair Loss</h3><p>Investigation and treatment of hair loss and scalp conditions, tailored to the underlying cause.</p>
+    <ul class="svc-links"><li><a href="/female-hair-loss">Female and menopausal hair loss</a></li><li><a href="/alopecia-areata">Alopecia areata</a></li><li><a href="/itchy-scalp">Itchy scalp</a></li></ul>
   </div>
-  <div class="svc" id="svc-anti-ageing-treatments">
-    <div class="svc-img"><img src="images/svc-antiageing.jpg" alt="Anti-Ageing Treatments" loading="lazy"></div>
-    <h3>Anti-Ageing Treatments</h3><p>Subtle, medically-led injectables, peels and skin treatments. Natural-looking results, always.</p>
+  <div class="svc has-link" id="svc-anti-ageing-treatments">
+    <a class="svc-img" href="/anti-ageing-treatments" tabindex="-1" aria-hidden="true"><img src="images/svc-antiageing.jpg" alt="Anti-Ageing Treatments" loading="lazy"></a>
+    <h3><a href="/anti-ageing-treatments">Anti-Ageing Treatments</a></h3><p>Subtle, medically-led skin boosters, polynucleotides, biostimulators and laser treatments. Natural-looking results, always.</p>
+    <a class="svc-more" href="/anti-ageing-treatments">Anti-ageing treatments <span class="arr">→</span></a>
   </div>
   <div class="svc" id="svc-scarring">
     <div class="svc-img"><img src="images/svc-scarring.jpg" alt="Scarring" loading="lazy"></div>
     <h3>Scarring</h3><p>Treatment for acne scarring, surgical scars and keloids, improving texture, colour and confidence.</p>
+    <ul class="svc-links"><li><a href="/acne-scarring">Acne scarring</a></li><li><a href="/tca-cross">TCA CROSS</a></li><li><a href="/subcision">Subcision</a></li><li><a href="/keloid-scars">Keloid scars</a></li></ul>
   </div><!--/pre--></div>
   </div>
 </section>
@@ -1433,15 +1444,15 @@ const FEATURED = [
    Services without an image show a soft blue placeholder.
    ------------------------------------------------------------------ */
 const SERVICES = [
-  { image: "images/svc-laser.jpg", name: "Laser Dermatology", desc: "Advanced laser treatment for redness, thread veins, pigmentation, sun damage and skin texture." },
-  { image: "images/svc-acne.jpg", name: "Acne", desc: "Consultant-led diagnosis and treatment of acne at every stage, including prescription therapies and scarring." },
-  { image: "images/svc-medical.jpg", name: "Medical Dermatology", desc: "Expert care for rosacea, eczema, psoriasis, pigmentation and the full range of skin conditions." },
+  { image: "images/svc-laser.jpg", name: "Laser Dermatology", desc: "Advanced laser treatment for redness, thread veins, pigmentation, sun damage and skin texture.", more: [["/laser-resurfacing", "CO2 and UltraClear resurfacing"], ["/thread-veins", "Red thread veins"]] },
+  { image: "images/svc-acne.jpg", name: "Acne", desc: "Consultant-led diagnosis and treatment of acne at every stage, including prescription therapies and scarring.", more: [["/acne-scarring", "Acne scarring"]] },
+  { image: "images/svc-medical.jpg", name: "Medical Dermatology", desc: "Expert care for rosacea, eczema, psoriasis, pigmentation and the full range of skin conditions.", more: [["/eczema", "Eczema"], ["/psoriasis", "Psoriasis"], ["/rosacea", "Rosacea and flushing"]] },
   { image: "images/svc-moles.jpg", name: "Mole Checks & Skin Cancer Screening", desc: "Full-body mole checks and dermoscopic assessment, with rapid referral pathways where needed.", link: "/mole-checks-and-removal", linkText: "Mole checks and removal" },
-  { image: "images/svc-lesions.jpg", name: "Removal of Skin Lesions", desc: "Safe removal of moles, cysts, skin tags, warts and other lesions, with excellent cosmetic outcomes." },
-  { image: "images/svc-paediatric.jpg", name: "Paediatric Dermatology", desc: "Gentle, specialist care for children's skin, from eczema and birthmarks to viral rashes." },
-  { image: "images/svc-hair.jpg", name: "Hair Loss", desc: "Investigation and treatment of hair loss and scalp conditions, tailored to the underlying cause." },
-  { image: "images/svc-antiageing.jpg", name: "Anti-Ageing Treatments", desc: "Subtle, medically-led injectables, peels and skin treatments. Natural-looking results, always." },
-  { image: "images/svc-scarring.jpg", name: "Scarring", desc: "Treatment for acne scarring, surgical scars and keloids, improving texture, colour and confidence." },
+  { image: "images/svc-lesions.jpg", name: "Removal of Skin Lesions", desc: "Safe removal of moles, cysts, skin tags, warts and other lesions, with excellent cosmetic outcomes.", more: [["/skin-tag-removal", "Skin tags"], ["/cyst-removal", "Cysts"], ["/mole-checks-and-removal", "Moles"]] },
+  { image: "images/svc-paediatric.jpg", name: "Paediatric Dermatology", desc: "Gentle, specialist care for children's skin, from eczema and birthmarks to viral rashes.", link: "/paediatric-dermatology", linkText: "Children's skin" },
+  { image: "images/svc-hair.jpg", name: "Hair Loss", desc: "Investigation and treatment of hair loss and scalp conditions, tailored to the underlying cause.", more: [["/female-hair-loss", "Female and menopausal hair loss"], ["/alopecia-areata", "Alopecia areata"], ["/itchy-scalp", "Itchy scalp"]] },
+  { image: "images/svc-antiageing.jpg", name: "Anti-Ageing Treatments", desc: "Subtle, medically-led skin boosters, polynucleotides, biostimulators and laser treatments. Natural-looking results, always.", link: "/anti-ageing-treatments", linkText: "Anti-ageing treatments" },
+  { image: "images/svc-scarring.jpg", name: "Scarring", desc: "Treatment for acne scarring, surgical scars and keloids, improving texture, colour and confidence.", more: [["/acne-scarring", "Acne scarring"], ["/tca-cross", "TCA CROSS"], ["/subcision", "Subcision"], ["/keloid-scars", "Keloid scars"]] },
 ];
 
 /* ------------------------------------------------------------------
@@ -1570,7 +1581,8 @@ document.getElementById("svcGrid").innerHTML = SERVICES.map(s => `
   <div class="svc${s.link ? " has-link" : ""}" id="svc-${slug(s.name)}">
     ${s.link ? `<a class="svc-img" href="${s.link}" tabindex="-1" aria-hidden="true">` : `<div class="svc-img">`}${s.image ? `<img src="${s.image}" alt="${s.name}" loading="lazy">` : ""}${s.link ? `</a>` : `</div>`}
     <h3>${s.link ? `<a href="${s.link}">${s.name}</a>` : s.name}</h3><p>${s.desc}</p>${s.link ? `
-    <a class="svc-more" href="${s.link}">${s.linkText || "Read more"} <span class="arr">&rarr;</span></a>` : ""}
+    <a class="svc-more" href="${s.link}">${s.linkText || "Read more"} <span class="arr">&rarr;</span></a>` : ""}${s.more ? `
+    <ul class="svc-links">${s.more.map(([href, text]) => `<li><a href="${href}">${text}</a></li>`).join("")}</ul>` : ""}
   </div>`).join("");
 
 /* Render reviews */
