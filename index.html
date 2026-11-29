@@ -34,7 +34,8 @@
    "location": [
     {
      "@type": "Place",
-     "name": "St Michael's Clinic, Shrewsbury",
+     "name": "Shrewsbury clinic",
+     "url": "https://tscskin.com/shrewsbury",
      "description": "Dr Chohan consults here on Mondays.",
      "address": {
       "@type": "PostalAddress",
@@ -46,7 +47,8 @@
     },
     {
      "@type": "Place",
-     "name": "Midland Skin, Birmingham",
+     "name": "Birmingham clinic",
+     "url": "https://tscskin.com/birmingham",
      "description": "Dr Chohan consults here on Tuesdays.",
      "address": {
       "@type": "PostalAddress",
@@ -58,7 +60,8 @@
     },
     {
      "@type": "Place",
-     "name": "BUPA Health Centre, Solihull",
+     "name": "Solihull clinic",
+     "url": "https://tscskin.com/solihull",
      "description": "Dr Chohan consults here on Wednesdays.",
      "address": {
       "@type": "PostalAddress",
@@ -554,6 +557,12 @@ header{
   padding:13px 18px;font-size:14.5px;font-weight:500;border-radius:var(--radius);border:none;
   cursor:pointer;font-family:var(--body);transition:background .2s}
 .loc-book:hover{background:var(--accent-deep)}
+.loc-more{display:block;text-align:center;margin-top:10px;font-size:14px;color:var(--accent);
+  text-decoration:underline;text-underline-offset:3px}
+.loc-more:hover{color:var(--accent-deep)}
+.foot-clinics{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.foot-clinics a{color:#B7B1A8;text-decoration:underline;text-underline-offset:3px}
+.foot-clinics a:hover{color:#fff}
 @media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
 
 /* ---------- enquiry modal ---------- */
@@ -990,6 +999,7 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
   <div class="wrap foot">
     <img class="foot-logo" src="images/tsc-logo-white.png" alt="TSC Skin — Your Skin. Our Specialty.">
     <div class="foot-social" id="footSocial"></div>
+    <div class="foot-clinics">Clinics: <a href="/birmingham">Birmingham</a> <a href="/solihull">Solihull</a> <a href="/shrewsbury">Shrewsbury</a></div>
     <div class="foot-links">
       <a href='/terms'>Terms &amp; conditions</a>
       <a href='/privacy'>Privacy notice</a>
@@ -1375,6 +1385,7 @@ document.getElementById("locGrid").innerHTML = SITE.locations.map((l,i) => `
       </div>
     </div>
     <button type="button" class="loc-book" data-clinic="${l.city}">Book at this clinic <span class="arr">&rarr;</span></button>
+    <a class="loc-more" href="/${slug(l.city)}">About the ${l.city} clinic</a>
   </div>`).join("");
 
 /* Click a card to reveal its address; the button beneath books at that clinic */
