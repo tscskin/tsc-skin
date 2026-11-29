@@ -878,7 +878,20 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
       <span></span><span></span><span></span>
     </button>
     <nav class="nav-side left" aria-label="Main menu left">
-      <a href="/#services">Services</a>
+      <div class="nav-drop">
+        <a href="/#services" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Services<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-drop-menu">
+          <a href="/#svc-laser-dermatology">Laser Dermatology</a>
+          <a href="/#svc-acne">Acne</a>
+          <a href="/#svc-medical-dermatology">Medical Dermatology</a>
+          <a href="/mole-checks-and-removal" aria-current="page">Mole Checks &amp; Skin Cancer Screening</a>
+          <a href="/#svc-removal-of-skin-lesions">Removal of Skin Lesions</a>
+          <a href="/#svc-paediatric-dermatology">Paediatric Dermatology</a>
+          <a href="/#svc-hair-loss">Hair Loss</a>
+          <a href="/#svc-anti-ageing-treatments">Anti-Ageing Treatments</a>
+          <a href="/#svc-scarring">Scarring</a>
+        </div>
+      </div>
       <a href="/#about">About</a>
       <a href="/#reviews">Reviews</a>
     </nav>
@@ -901,7 +914,14 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
   </div>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile menu">
     <a href="/">Home</a>
-    <a href="/#services">Services</a>
+    <div class="mm-row">
+      <a href="/#services" class="mm-link">Services</a>
+      <button type="button" class="mm-expand" id="svcExpand"
+              aria-expanded="false" aria-controls="svcSub" aria-label="Show treatments">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="mm-sub" id="svcSub"><a href="/#svc-laser-dermatology">Laser Dermatology</a><a href="/#svc-acne">Acne</a><a href="/#svc-medical-dermatology">Medical Dermatology</a><a href="/mole-checks-and-removal" aria-current="page">Mole Checks &amp; Skin Cancer Screening</a><a href="/#svc-removal-of-skin-lesions">Removal of Skin Lesions</a><a href="/#svc-paediatric-dermatology">Paediatric Dermatology</a><a href="/#svc-hair-loss">Hair Loss</a><a href="/#svc-anti-ageing-treatments">Anti-Ageing Treatments</a><a href="/#svc-scarring">Scarring</a></div>
     <a href="/#about">About</a>
     <a href="/#reviews">Reviews</a>
     <div class="mm-row">
@@ -987,7 +1007,7 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
           <input type="email" id="gEmail" name="email" autocomplete="email" placeholder="Your email address" required>
           <button type="submit" class="btn">Send me the guide <span class="arr">&rarr;</span></button>
         </div>
-        <label class="guide-opt"><input type="checkbox" id="gMarketing"> <span>I would like to receive expert skin tips from TSC Skin, seasonal skin health advice, new treatment news and exclusive patient offers. Unsubscribe any time with one click.</span></label>
+        <label class="guide-opt"><input type="checkbox" id="gMarketing"> <span>Yes, also send me occasional skin tips and offers. Unsubscribe at any time.</span></label>
         <input type="text" name="_gotcha" class="guide-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="guide-fine">We&#x27;ll use your email address to send you the guide. See our <a href="/privacy">privacy notice</a>.</p>
         <p class="guide-msg" id="gMsg" role="status" aria-live="polite"></p>
@@ -1228,17 +1248,18 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
 /* Locations: expandable list in the mobile menu, and the top-menu
    dropdown on touch screens (first tap opens it, second tap follows the link) */
 (function(){
-  const b = document.getElementById("locExpand"), s = document.getElementById("locSub");
-  if (b && s) b.addEventListener("click", e => {
-    e.stopPropagation();
-    const open = s.classList.toggle("open");
-    b.classList.toggle("open", open);
-    b.setAttribute("aria-expanded", open);
-    b.setAttribute("aria-label", open ? "Hide clinic locations" : "Show clinic locations");
-    s.querySelectorAll("a").forEach((a, i) => { a.style.transitionDelay = open ? `${60 + i*35}ms` : "0ms"; });
+  [["locExpand", "locSub", "clinic locations"], ["svcExpand", "svcSub", "treatments"]].forEach(([bid, sid, what]) => {
+    const b = document.getElementById(bid), s = document.getElementById(sid);
+    if (b && s) b.addEventListener("click", e => {
+      e.stopPropagation();
+      const open = s.classList.toggle("open");
+      b.classList.toggle("open", open);
+      b.setAttribute("aria-expanded", open);
+      b.setAttribute("aria-label", (open ? "Hide " : "Show ") + what);
+      s.querySelectorAll("a").forEach((a, i) => { a.style.transitionDelay = open ? `${60 + i*35}ms` : "0ms"; });
+    });
   });
-  const d = document.querySelector(".nav-drop");
-  if (d){
+  document.querySelectorAll(".nav-drop").forEach(d => {
     const t = d.querySelector(".nav-drop-toggle");
     t.addEventListener("click", e => {
       if (matchMedia("(hover: none)").matches && !d.classList.contains("open")){
@@ -1248,7 +1269,7 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
     document.addEventListener("click", e => {
       if (!d.contains(e.target)){ d.classList.remove("open"); t.setAttribute("aria-expanded", "false"); }
     });
-  }
+  });
 })();
 </script>
 <script>

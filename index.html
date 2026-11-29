@@ -402,6 +402,12 @@ header{
 .svc.flash{background:var(--accent-mist);box-shadow:0 0 0 10px var(--accent-mist)}
 .svc h3{font-family:var(--display);font-weight:500;font-size:24px;margin-bottom:8px}
 .svc p{color:var(--ink-soft);font-size:15.5px}
+a.svc-img{display:block}
+.svc h3 a{color:inherit;text-decoration:none}
+.svc h3 a:hover{color:var(--accent)}
+.svc-more{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:14.5px;font-weight:500;letter-spacing:.02em;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.svc-more .arr{transition:transform .22s}
+.svc-more:hover .arr{transform:translateX(4px)}
 
 /* ---------- reviews ---------- */
 #reviews{background:var(--paper)}
@@ -741,7 +747,10 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
       <span></span><span></span><span></span>
     </button>
     <nav class="nav-side left" aria-label="Main menu left">
-      <a href="#services">Services</a>
+      <div class="nav-drop">
+        <a href="#services" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Services<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-drop-menu" id="svcDrop"><!--pre--><a href="#svc-laser-dermatology">Laser Dermatology</a><a href="#svc-acne">Acne</a><a href="#svc-medical-dermatology">Medical Dermatology</a><a href="/mole-checks-and-removal">Mole Checks &amp; Skin Cancer Screening</a><a href="#svc-removal-of-skin-lesions">Removal of Skin Lesions</a><a href="#svc-paediatric-dermatology">Paediatric Dermatology</a><a href="#svc-hair-loss">Hair Loss</a><a href="#svc-anti-ageing-treatments">Anti-Ageing Treatments</a><a href="#svc-scarring">Scarring</a><!--/pre--></div>
+      </div>
       <a href="#about">About</a>
       <a href="#reviews">Reviews</a>
     </nav>
@@ -772,7 +781,7 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
           stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
-    <div class="mm-sub" id="svcSub"><!--pre--><a href="#svc-laser-dermatology">Laser Dermatology</a><a href="#svc-acne">Acne</a><a href="#svc-medical-dermatology">Medical Dermatology</a><a href="#svc-mole-checks-and-skin-cancer-screening">Mole Checks &amp; Skin Cancer Screening</a><a href="#svc-removal-of-skin-lesions">Removal of Skin Lesions</a><a href="#svc-paediatric-dermatology">Paediatric Dermatology</a><a href="#svc-hair-loss">Hair Loss</a><a href="#svc-anti-ageing-treatments">Anti-Ageing Treatments</a><a href="#svc-scarring">Scarring</a><!--/pre--></div>
+    <div class="mm-sub" id="svcSub"><!--pre--><a href="#svc-laser-dermatology">Laser Dermatology</a><a href="#svc-acne">Acne</a><a href="#svc-medical-dermatology">Medical Dermatology</a><a href="/mole-checks-and-removal">Mole Checks &amp; Skin Cancer Screening</a><a href="#svc-removal-of-skin-lesions">Removal of Skin Lesions</a><a href="#svc-paediatric-dermatology">Paediatric Dermatology</a><a href="#svc-hair-loss">Hair Loss</a><a href="#svc-anti-ageing-treatments">Anti-Ageing Treatments</a><a href="#svc-scarring">Scarring</a><!--/pre--></div>
     <a href="#about">About</a>
     <a href="#reviews">Reviews</a>
     <a href="#social">Social media</a>
@@ -835,9 +844,10 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
     <div class="svc-img"><img src="images/svc-medical.jpg" alt="Medical Dermatology" loading="lazy"></div>
     <h3>Medical Dermatology</h3><p>Expert care for rosacea, eczema, psoriasis, pigmentation and the full range of skin conditions.</p>
   </div>
-  <div class="svc" id="svc-mole-checks-and-skin-cancer-screening">
-    <div class="svc-img"><img src="images/svc-moles.jpg" alt="Mole Checks &amp; Skin Cancer Screening" loading="lazy"></div>
-    <h3>Mole Checks &amp; Skin Cancer Screening</h3><p>Full-body mole checks and dermoscopic assessment, with rapid referral pathways where needed.</p>
+  <div class="svc has-link" id="svc-mole-checks-and-skin-cancer-screening">
+    <a class="svc-img" href="/mole-checks-and-removal" tabindex="-1" aria-hidden="true"><img src="images/svc-moles.jpg" alt="Mole Checks &amp; Skin Cancer Screening" loading="lazy"></a>
+    <h3><a href="/mole-checks-and-removal">Mole Checks &amp; Skin Cancer Screening</a></h3><p>Full-body mole checks and dermoscopic assessment, with rapid referral pathways where needed.</p>
+    <a class="svc-more" href="/mole-checks-and-removal">Mole checks and removal <span class="arr">→</span></a>
   </div>
   <div class="svc" id="svc-removal-of-skin-lesions">
     <div class="svc-img"><img src="images/svc-lesions.jpg" alt="Removal of Skin Lesions" loading="lazy"></div>
@@ -1277,7 +1287,7 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
         </div>
         <div class="field">
           <label class="check consent"><input type="checkbox" id="fMarketing">
-            <span>I would like to receive expert skin tips from TSC Skin, seasonal skin health advice, new treatment news and exclusive patient offers. Unsubscribe any time with one click.</span></label>
+            <span>I would like to receive expert skin tips from TSC Skin, seasonal skin health advice, new treatment news and exclusive patient offers. Unsubscribe at any time.</span></label>
         </div>
         <p class="ferror" id="err4">Please accept the terms &amp; conditions to send your enquiry.</p>
         <p class="ferror" id="err5"></p>
@@ -1401,7 +1411,7 @@ const SERVICES = [
   { image: "images/svc-laser.jpg", name: "Laser Dermatology", desc: "Advanced laser treatment for redness, thread veins, pigmentation, sun damage and skin texture." },
   { image: "images/svc-acne.jpg", name: "Acne", desc: "Consultant-led diagnosis and treatment of acne at every stage, including prescription therapies and scarring." },
   { image: "images/svc-medical.jpg", name: "Medical Dermatology", desc: "Expert care for rosacea, eczema, psoriasis, pigmentation and the full range of skin conditions." },
-  { image: "images/svc-moles.jpg", name: "Mole Checks & Skin Cancer Screening", desc: "Full-body mole checks and dermoscopic assessment, with rapid referral pathways where needed." },
+  { image: "images/svc-moles.jpg", name: "Mole Checks & Skin Cancer Screening", desc: "Full-body mole checks and dermoscopic assessment, with rapid referral pathways where needed.", link: "/mole-checks-and-removal", linkText: "Mole checks and removal" },
   { image: "images/svc-lesions.jpg", name: "Removal of Skin Lesions", desc: "Safe removal of moles, cysts, skin tags, warts and other lesions, with excellent cosmetic outcomes." },
   { image: "images/svc-paediatric.jpg", name: "Paediatric Dermatology", desc: "Gentle, specialist care for children's skin, from eczema and birthmarks to viral rashes." },
   { image: "images/svc-hair.jpg", name: "Hair Loss", desc: "Investigation and treatment of hair loss and scalp conditions, tailored to the underlying cause." },
@@ -1532,9 +1542,10 @@ document.getElementById("featRow").innerHTML = FEATURED.map(f =>
 document.getElementById("servicesIntro").textContent = SITE.servicesIntro;
 const slug = s => s.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 document.getElementById("svcGrid").innerHTML = SERVICES.map(s => `
-  <div class="svc" id="svc-${slug(s.name)}">
-    <div class="svc-img">${s.image ? `<img src="${s.image}" alt="${s.name}" loading="lazy">` : ""}</div>
-    <h3>${s.name}</h3><p>${s.desc}</p>
+  <div class="svc${s.link ? " has-link" : ""}" id="svc-${slug(s.name)}">
+    ${s.link ? `<a class="svc-img" href="${s.link}" tabindex="-1" aria-hidden="true">` : `<div class="svc-img">`}${s.image ? `<img src="${s.image}" alt="${s.name}" loading="lazy">` : ""}${s.link ? `</a>` : `</div>`}
+    <h3>${s.link ? `<a href="${s.link}">${s.name}</a>` : s.name}</h3><p>${s.desc}</p>${s.link ? `
+    <a class="svc-more" href="${s.link}">${s.linkText || "Read more"} <span class="arr">&rarr;</span></a>` : ""}
   </div>`).join("");
 
 /* Render reviews */
@@ -1816,8 +1827,22 @@ navToggle.addEventListener("click", () => {
 /* Treatments list inside the menu mirrors the SERVICES list */
 const svcSub = document.getElementById("svcSub");
 const svcExpand = document.getElementById("svcExpand");
+/* a treatment with its own page links there; the rest go to their card */
+const svcHref = s => s.link || `#svc-${slug(s.name)}`;
 svcSub.innerHTML = SERVICES.map(s =>
-  `<a href="#svc-${slug(s.name)}">${s.name}</a>`).join("");
+  `<a href="${svcHref(s)}">${s.name}</a>`).join("");
+/* the desktop Services dropdown shows the same list */
+const svcDrop = document.getElementById("svcDrop");
+svcDrop.innerHTML = SERVICES.map(s =>
+  `<a href="${svcHref(s)}">${s.name}</a>`).join("");
+svcDrop.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+  a.closest(".nav-drop").classList.remove("open");
+  const id = a.getAttribute("href");
+  if (id.startsWith("#svc-")){
+    const card = document.querySelector(id);
+    if (card){ card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1600); }
+  }
+}));
 
 svcExpand.addEventListener("click", e => {
   e.stopPropagation();
@@ -2170,8 +2195,7 @@ function showEnqSuccess(){
     b.setAttribute("aria-label", open ? "Hide clinic locations" : "Show clinic locations");
     s.querySelectorAll("a").forEach((a, i) => { a.style.transitionDelay = open ? `${60 + i*35}ms` : "0ms"; });
   });
-  const d = document.querySelector(".nav-drop");
-  if (d){
+  document.querySelectorAll(".nav-drop").forEach(d => {
     const t = d.querySelector(".nav-drop-toggle");
     t.addEventListener("click", e => {
       if (matchMedia("(hover: none)").matches && !d.classList.contains("open")){
@@ -2181,7 +2205,7 @@ function showEnqSuccess(){
     document.addEventListener("click", e => {
       if (!d.contains(e.target)){ d.classList.remove("open"); t.setAttribute("aria-expanded", "false"); }
     });
-  }
+  });
 })();
 </script>
 </body>
