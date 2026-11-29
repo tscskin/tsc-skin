@@ -21,9 +21,14 @@
    "isPartOf": {
     "@id": "https://tscskin.com/#website"
    },
-   "about": {
-    "@id": "https://tscskin.com/birmingham#clinic"
-   },
+   "about": [
+    {
+     "@id": "https://tscskin.com/birmingham#clinic"
+    },
+    {
+     "@id": "https://tscskin.com/#dr-chohan"
+    }
+   ],
    "breadcrumb": {
     "@id": "https://tscskin.com/birmingham#breadcrumb"
    }
@@ -47,7 +52,7 @@
    ]
   },
   {
-   "@type": "Physician",
+   "@type": "IndividualPhysician",
    "@id": "https://tscskin.com/birmingham#clinic",
    "name": "Dr Tanveer Chohan, Consultant Dermatologist (Birmingham)",
    "url": "https://tscskin.com/birmingham",
@@ -73,7 +78,77 @@
    "parentOrganization": {
     "@id": "https://tscskin.com/#organization"
    },
-   "hasMap": "https://www.google.com/maps/search/?api=1&query=38+Harborne+Road%2C+Edgbaston%2C+Birmingham+B15+3HE"
+   "hasMap": "https://www.google.com/maps/search/?api=1&query=38+Harborne+Road%2C+Edgbaston%2C+Birmingham+B15+3HE",
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 52.469598,
+    "longitude": -1.927025
+   },
+   "isAcceptingNewPatients": true,
+   "paymentAccepted": "Self-pay",
+   "availableService": [
+    {
+     "@type": "MedicalProcedure",
+     "name": "Laser dermatology"
+    },
+    {
+     "@type": "MedicalTherapy",
+     "name": "Acne treatment"
+    },
+    {
+     "@type": "MedicalTherapy",
+     "name": "Medical dermatology"
+    },
+    {
+     "@type": "MedicalTest",
+     "name": "Mole check and skin cancer screening"
+    },
+    {
+     "@type": "MedicalProcedure",
+     "name": "Skin lesion removal"
+    },
+    {
+     "@type": "MedicalTherapy",
+     "name": "Paediatric dermatology"
+    },
+    {
+     "@type": "MedicalTherapy",
+     "name": "Hair loss treatment"
+    },
+    {
+     "@type": "MedicalProcedure",
+     "name": "Anti-ageing treatments"
+    },
+    {
+     "@type": "MedicalProcedure",
+     "name": "Scar treatment"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://tscskin.com/#dr-chohan",
+   "name": "Dr Tanveer Chohan",
+   "honorificPrefix": "Dr",
+   "jobTitle": "Consultant Dermatologist",
+   "image": "https://tscskin.com/images/portrait.jpg",
+   "url": "https://tscskin.com/",
+   "worksFor": {
+    "@id": "https://tscskin.com/#organization"
+   },
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "GMC number",
+    "value": "7130038"
+   },
+   "memberOf": {
+    "@type": "Organization",
+    "name": "British Medical Laser Association"
+   },
+   "sameAs": [
+    "https://www.doctify.com/uk/specialist/tanveer-chohan",
+    "https://www.finder.bupa.co.uk/Consultant/view/ckxpMzl3VHo2bG5aYWNDMTBicnNCdz09/"
+   ]
   }
  ]
 }
