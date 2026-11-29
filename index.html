@@ -256,6 +256,18 @@ header{
 .nav-side a:hover{color:var(--accent)}
 .nav-side a.btn{color:#fff}
 .nav-side a.btn:hover{color:#fff;background:var(--accent-deep)}
+/* Locations dropdown in the top menu */
+.nav-drop{position:relative;display:flex;align-items:center}
+.nav-drop-toggle{display:inline-flex;align-items:center;gap:5px}
+.nav-drop-toggle svg{width:13px;height:13px;transition:transform .25s}
+.nav-drop:hover .nav-drop-toggle svg,.nav-drop:focus-within .nav-drop-toggle svg,.nav-drop.open .nav-drop-toggle svg{transform:rotate(180deg)}
+.nav-drop::after{content:"";position:absolute;left:-12px;right:-12px;top:100%;height:18px}
+.nav-drop-menu{position:absolute;top:calc(100% + 16px);left:50%;transform:translate(-50%,-4px);min-width:180px;
+  background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 14px 34px rgba(44,74,102,.14);
+  padding:8px 0;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;z-index:60}
+.nav-drop:hover .nav-drop-menu,.nav-drop:focus-within .nav-drop-menu,.nav-drop.open .nav-drop-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav-side .nav-drop-menu a{display:block;padding:10px 22px;font-size:14px;color:var(--ink-soft)}
+.nav-side .nav-drop-menu a:hover,.nav-side .nav-drop-menu a[aria-current="page"]{background:var(--paper);color:var(--accent)}
 .btn{
   display:inline-flex;align-items:center;gap:10px;
   background:var(--accent);color:#fff;
@@ -289,6 +301,7 @@ header{
   .nav-side.left{display:none}
   .nav-side.right{grid-column:3;justify-self:end;padding-left:0;gap:0}
   .nav-side.right a:not(.btn){display:none}
+  .nav-side.right .nav-drop{display:none}
   .nav .btn{padding:11px 14px;font-size:13px;letter-spacing:.01em}
   /* slide-down panel */
   .mobile-menu{position:fixed;top:76px;left:0;right:0;background:var(--porcelain);
@@ -737,6 +750,14 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
       <img class="logo-mono" src="images/tsc-monogram-blue.png" alt="TSC Skin">
     </a>
     <nav class="nav-side right" aria-label="Main menu right">
+      <div class="nav-drop">
+        <a href="#contact" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Locations<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-drop-menu">
+          <a href="/birmingham">Birmingham</a>
+          <a href="/solihull">Solihull</a>
+          <a href="/shrewsbury">Shrewsbury</a>
+        </div>
+      </div>
       <a href="#contact">Contact us</a>
       <a href="#contact" class="btn"><span class="btn-full">Book a consultation</span><span class="btn-short">Book</span></a>
     </nav>
@@ -755,6 +776,14 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
     <a href="#about">About</a>
     <a href="#reviews">Reviews</a>
     <a href="#social">Social media</a>
+    <div class="mm-row">
+      <a href="#contact" class="mm-link">Locations</a>
+      <button type="button" class="mm-expand" id="locExpand"
+              aria-expanded="false" aria-controls="locSub" aria-label="Show clinic locations">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="mm-sub" id="locSub"><a href="/birmingham">Birmingham</a><a href="/solihull">Solihull</a><a href="/shrewsbury">Shrewsbury</a></div>
     <a href="#contact">Contact us</a>
   </nav>
 </header>
@@ -1809,6 +1838,8 @@ function closeMobileMenu(){
   svcSub.classList.remove("open");
   svcExpand.classList.remove("open");
   svcExpand.setAttribute("aria-expanded", false);
+  const ls = document.getElementById("locSub"), le = document.getElementById("locExpand");
+  if (ls && le){ ls.classList.remove("open"); le.classList.remove("open"); le.setAttribute("aria-expanded", false); }
 }
 mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
   closeMobileMenu();
@@ -2125,6 +2156,32 @@ function showEnqSuccess(){
   let pick = null;
   try { pick = new URLSearchParams(location.search).get("clinic"); } catch(e){}
   openEnquiry(pick, "link");
+})();
+
+/* Locations: expandable list in the mobile menu, and the top-menu
+   dropdown on touch screens (first tap opens it, second tap follows the link) */
+(function(){
+  const b = document.getElementById("locExpand"), s = document.getElementById("locSub");
+  if (b && s) b.addEventListener("click", e => {
+    e.stopPropagation();
+    const open = s.classList.toggle("open");
+    b.classList.toggle("open", open);
+    b.setAttribute("aria-expanded", open);
+    b.setAttribute("aria-label", open ? "Hide clinic locations" : "Show clinic locations");
+    s.querySelectorAll("a").forEach((a, i) => { a.style.transitionDelay = open ? `${60 + i*35}ms` : "0ms"; });
+  });
+  const d = document.querySelector(".nav-drop");
+  if (d){
+    const t = d.querySelector(".nav-drop-toggle");
+    t.addEventListener("click", e => {
+      if (matchMedia("(hover: none)").matches && !d.classList.contains("open")){
+        e.preventDefault(); d.classList.add("open"); t.setAttribute("aria-expanded", "true");
+      }
+    });
+    document.addEventListener("click", e => {
+      if (!d.contains(e.target)){ d.classList.remove("open"); t.setAttribute("aria-expanded", "false"); }
+    });
+  }
 })();
 </script>
 </body>
