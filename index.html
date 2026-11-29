@@ -613,6 +613,9 @@ header{
 .clinic-or::before,.clinic-or::after{content:"";flex:1;height:1px;background:var(--line)}
 .virtual-note{display:none;margin-top:12px;line-height:1.5}
 .virtual-note.show{display:block}
+.funding-note{display:none;margin:-4px 0 16px;padding:10px 14px;line-height:1.5;
+  background:#fff;border-left:3px solid var(--accent);border-radius:4px}
+.funding-note.show{display:block}
 .check{display:flex;align-items:flex-start;gap:9px;font-size:15px;color:var(--ink);
   text-transform:none;letter-spacing:0;font-weight:400;cursor:pointer}
 .check input{width:auto;accent-color:var(--accent);margin-top:3px;transform:scale(1.15)}
@@ -938,6 +941,7 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
             <option>Other</option>
           </select>
         </div>
+        <div class="hint funding-note" id="fundingNote" role="status"></div>
         <div class="field"><label for="fMsg">How can we help? <span class="req">*</span></label>
           <textarea id="fMsg" name="message" placeholder="Tell us briefly about your concern"></textarea></div>
         <p class="ferror" id="err3">Please complete all fields, including your funding choice (and insurer, if applicable).</p>
@@ -1540,6 +1544,36 @@ function syncVirtualNote(){
 document.querySelectorAll('input[name="clinic"]').forEach(r =>
   r.addEventListener("change", syncVirtualNote));
 
+/* Funding rules by clinic: Birmingham sees self-paying patients only;
+   Solihull and Shrewsbury see self-paying and Bupa-insured patients;
+   video consultations are open to everyone. If the choices don't match,
+   a short note explains the options. It never stops the enquiry being sent. */
+const fundingNote = document.getElementById("fundingNote");
+function syncFundingNote(){
+  const clinic = (document.querySelector('input[name="clinic"]:checked') || {}).value || "";
+  const funding = (document.querySelector('input[name="funding"]:checked') || {}).value || "";
+  const insurer = document.getElementById("fInsurer").value;
+  const town = clinic.split(" — ")[0];
+  let note = "";
+  if (funding === "Private insurance"){
+    if (town === "Birmingham"){
+      note = "Our Birmingham clinic sees self-paying patients only. To use your insurance, " +
+             "please go back to the first step and choose a video consultation, " +
+             "or Solihull or Shrewsbury if you're insured with Bupa.";
+    } else if ((town === "Solihull" || town === "Shrewsbury") && insurer && insurer !== "Bupa"){
+      note = `In ${town}, Dr Chohan sees self-paying and Bupa-insured patients. ` +
+             "With another insurer, please go back to the first step and choose a video consultation.";
+    }
+  }
+  const wasShown = fundingNote.classList.contains("show");
+  fundingNote.textContent = note;
+  fundingNote.classList.toggle("show", !!note);
+  if (note && !wasShown) track("funding_note", { clinic: town, insurer: insurer || "not_chosen" });
+}
+document.querySelectorAll('input[name="funding"], input[name="clinic"]').forEach(r =>
+  r.addEventListener("change", syncFundingNote));
+document.getElementById("fInsurer").addEventListener("change", syncFundingNote);
+
 /* ---------- Booking address & Google Analytics ----------
    The booking popup has its own web address, tscskin.com/book, so it can be
    linked to directly (Instagram bio, emails, ads), e.g. tscskin.com/book or
@@ -1549,7 +1583,9 @@ document.querySelectorAll('input[name="clinic"]').forEach(r =>
      booking_open    the popup opened
      booking_step    a step was completed (step_number 2 to 5)
      booking_close   the popup was closed before sending
-     generate_lead   an enquiry was sent successfully (mark as a key event)  */
+     generate_lead   an enquiry was sent successfully (mark as a key event)
+     funding_note    the clinic/funding note appeared (e.g. Birmingham + insurance)
+     phone_click     the New patient enquiries number was tapped  */
 const BOOK_PATH = "/book", THANKS_PATH = "/thank-you";
 const pageTitle = document.title;
 const STEP_NAMES = ["", "where", "patient", "contact", "reason_funding", "consent"];
@@ -1677,6 +1713,7 @@ document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click"
   }
   if (next === 2) track("booking_step", { step_number: 2, step_name: "patient", ...enqSummary() });
   else track("booking_step", { step_number: next, step_name: STEP_NAMES[next] || "" });
+  if (next === 4) syncFundingNote();
   goStep(next);
 }));
 document.querySelectorAll("[data-back]").forEach(b =>
