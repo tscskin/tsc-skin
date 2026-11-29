@@ -1031,6 +1031,8 @@ const SITE = {
   },
   locationsIntro: "Dr Chohan consults across three clinic locations, making expert dermatology care accessible throughout the region. Choose whichever is most convenient — the same consultant-led care applies at every site.*",
   /* Clinics run Monday to Wednesday, listed in day order. */
+  /* Clinics are shown to patients by town and street address only.
+     "name" is kept here for your reference and is not displayed on the site. */
   locations: [
     { name: "St Michael's Clinic", city: "Shrewsbury",
       address: "St Michael's Street, Shrewsbury SY1 2HE",
@@ -1380,7 +1382,7 @@ document.getElementById("locGrid").innerHTML = SITE.locations.map((l,i) => `
         <span class="loc-toggle">Address &amp; details <span class="chev">&#9662;</span></span>
       </div>
       <div class="loc-details">
-        <div class="loc-address"><strong>${l.name}</strong><br>${l.address}</div>
+        <div class="loc-address"><strong>${l.address.split(",")[0]}</strong><br>${l.address.split(",").slice(1).join(",").trim()}</div>
         ${l.note ? `<div class="loc-note">${l.note}</div>` : ""}
       </div>
     </div>
@@ -1535,8 +1537,8 @@ mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => 
 const VIRTUAL = SITE.virtual || {};
 document.getElementById("clinicChoice").innerHTML = SITE.locations.map((l,i) => `
   <label class="clinic-opt">
-    <input type="radio" name="clinic" value="${l.city} — ${l.name}">
-    <span><span class="c-city">${l.city}</span><span class="c-name">${l.name}</span></span>
+    <input type="radio" name="clinic" value="${l.city} — ${l.address.split(",")[0]}">
+    <span><span class="c-city">${l.city}</span><span class="c-name">${l.address.split(",")[0]}</span></span>
   </label>`).join("") + (VIRTUAL.show ? `
   <div class="clinic-or">or from home</div>
   <label class="clinic-opt">
