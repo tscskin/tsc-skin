@@ -21,7 +21,7 @@
    "logo": "https://tscskin.com/images/tsc-logo-nav-blue.png",
    "image": "https://tscskin.com/images/share-card.png",
    "description": "Consultant-led dermatology, laser and aesthetic clinic with Dr Tanveer Chohan, Consultant Dermatologist on the GMC Specialist Register. Clinics in Birmingham, Solihull and Shrewsbury, plus video consultations.",
-   "telephone": "+44 800 048 9230",
+   "telephone": "+44 333 090 6727",
    "email": "enquiry@tscskin.com",
    "medicalSpecialty": "https://schema.org/Dermatology",
    "areaServed": [
@@ -434,7 +434,7 @@ header{
 .founder-name{font-family:var(--display);font-weight:500;font-size:34px;color:var(--porcelain);line-height:1.15}
 @media(max-width:640px){
   .more-link{padding:10px 0}
-  .email-link{display:inline-block;padding:6px 0}
+  .email-link,.phone-link{display:inline-block;padding:6px 0}
   .copy-btn{padding:10px 16px}
   .foot-social a{width:44px;height:44px}
   .creds-strip{max-width:340px;margin-left:auto;margin-right:auto}
@@ -502,8 +502,8 @@ header{
 .contact-list .lbl{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:3px}
 .contact-list .val{font-size:19px}
 .email-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.email-link{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
-.email-link:hover{text-decoration-color:var(--accent);color:var(--accent)}
+.email-link,.phone-link{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.email-link:hover,.phone-link:hover{text-decoration-color:var(--accent);color:var(--accent)}
 .copy-btn{display:inline-flex;align-items:center;gap:7px;cursor:pointer;
   font-family:var(--body);font-size:13.5px;font-weight:500;color:var(--accent);
   background:#fff;border:1.5px solid var(--line);border-radius:40px;padding:7px 14px;
@@ -1007,6 +1007,8 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
 const SITE = {
   servicesIntro: "Evidence-based dermatology and aesthetics, tailored to your skin. Every plan begins with a consultant-led assessment.",
   email: "enquiry@tscskin.com",
+  /* New patient enquiry line (voicemail). Shown in the Contact section. Leave "" to hide it. */
+  phone: "0333 090 6727",
   /* Social links — paste your full profile URLs. Leave "" to hide one. */
   social: {
     instagram: "https://www.instagram.com/the.skinguy",
@@ -1257,8 +1259,16 @@ document.getElementById("contactList").innerHTML = `
         </svg><span class="copy-label">Copy address</span></button>
     </div>
     <div class="hint" style="margin-top:6px">Click the address to open your email app, or copy it to paste elsewhere.</div>
-  </div>
+  </div>${SITE.phone ? `
+  <div><div class="lbl">New patient enquiries</div>
+    <a class="val phone-link" href="tel:+44${SITE.phone.replace(/\D/g, "").replace(/^0/, "")}">${SITE.phone}</a>
+    <div class="hint" style="margin-top:6px">Leave a message and we'll call you back within one working day. Existing patients, please contact the clinic where you were seen.</div>
+  </div>` : ""}
   <div style="margin-top:10px"><a class="btn" href="#contact">Request an appointment <span class="arr">&rarr;</span></a></div>`;
+
+/* Count taps on the phone number in Analytics */
+document.querySelectorAll("#contactList .phone-link").forEach(a =>
+  a.addEventListener("click", () => track("phone_click", { location: "contact" })));
 
 /* Copy to clipboard with clear confirmation */
 const copyBtn = document.getElementById("copyEmail");
