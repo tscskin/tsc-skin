@@ -1282,6 +1282,31 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
 
       <div class="fstep" data-step="5">
         <div class="field">
+          <label for="fHeard">How did you hear about us? <span class="req">*</span></label>
+          <select id="fHeard" name="heard_about">
+            <option value="">Please choose&hellip;</option>
+            <option>Google search</option>
+            <option>Google Maps</option>
+            <option>Bupa Finder or my insurer</option>
+            <option>Doctify</option>
+            <option>Recommended by my GP</option>
+            <option>Recommended by another doctor or healthcare professional</option>
+            <option>Recommended by a friend or family member</option>
+            <option>I&#x27;ve seen Dr Chohan before</option>
+            <option>Instagram</option>
+            <option>TikTok</option>
+            <option>YouTube</option>
+            <option>AI assistant (e.g. ChatGPT)</option>
+            <option>Business card or leaflet</option>
+            <option value="Other">Other (please tell us)</option>
+          </select>
+        </div>
+        <div class="field" id="heardOtherField" style="display:none">
+          <label for="fHeardOther">Where did you hear about us? <span class="req">*</span></label>
+          <input type="text" id="fHeardOther" name="heard_about_other" maxlength="120">
+        </div>
+        <p class="ferror" id="errHeard">Please tell us how you heard about us.</p>
+        <div class="field">
           <label class="check consent"><input type="checkbox" id="fTerms">
             <span>I agree to the <a href='/terms' rel='noopener' target='_blank'>terms &amp; conditions</a> and have read the <a href='/privacy' rel='noopener' target='_blank'>privacy notice</a>. <span class="req">*</span></span></label>
         </div>
@@ -2018,8 +2043,20 @@ function markEnquirySent(data){
     clinic: s.clinic,
     appointment_type: s.appointment_type,
     funding: data.funding === "Private insurance" ? "insured" : "self_funded",
+    heard_about: (document.getElementById("fHeard").value || "").toLowerCase()
+      .replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""),
   });
 }
+
+/* How did you hear about us: 'Other' opens a short text box */
+document.getElementById("fHeard").addEventListener("change", e => {
+  const other = e.target.value === "Other";
+  document.getElementById("heardOtherField").style.display = other ? "" : "none";
+  if (other) document.getElementById("fHeardOther").focus();
+  document.getElementById("errHeard").classList.remove("show");
+});
+document.getElementById("fHeardOther").addEventListener("input", () =>
+  document.getElementById("errHeard").classList.remove("show"));
 
 /* Step navigation */
 function goStep(n){
@@ -2080,6 +2117,13 @@ document.querySelectorAll("[data-back]").forEach(b =>
 /* Submit */
 enqForm.addEventListener("submit", async e => {
   e.preventDefault();
+  ["errHeard", "err4"].forEach(id => document.getElementById(id).classList.remove("show"));
+  const heard = document.getElementById("fHeard").value;
+  const heardOther = document.getElementById("fHeardOther").value.trim();
+  if (!heard || (heard === "Other" && !heardOther)){
+    document.getElementById("errHeard").classList.add("show");
+    document.getElementById(heard ? "fHeardOther" : "fHeard").focus(); return;
+  }
   if (!document.getElementById("fTerms").checked){
     document.getElementById("err4").classList.add("show"); return;
   }
@@ -2103,6 +2147,7 @@ enqForm.addEventListener("submit", async e => {
     funding: document.querySelector('input[name="funding"]:checked').value,
     insurer: document.getElementById("fInsurer").value || "n/a",
     message: document.getElementById("fMsg").value.trim(),
+    heard_about: heard === "Other" ? `Other: ${heardOther}` : heard,
     marketing_opt_in: document.getElementById("fMarketing").checked ? "Yes" : "No",
     terms_accepted: "Yes",
   };
