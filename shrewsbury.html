@@ -700,6 +700,19 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
   .hero-creds .hint-bupa{right:auto;left:50%;transform:translateX(-50%);margin-top:6px}
   .hero-creds .hint-doctify{position:absolute;top:100%;left:4px;justify-content:flex-start;margin-top:4px}
 }
+/* Smaller laptops and tablets in landscape: slightly smaller photo and badges so they stay in one line */
+@media(min-width:901px) and (max-width:1199px){
+  .hero-split{grid-template-columns:minmax(0,1fr) 300px;column-gap:40px}
+  .hero-photo{width:280px}
+  .hero-creds .cred-gmc img{height:52px}
+  .hero-creds .cred-bmla img.bmla{height:40px}
+  .hero-creds .cred-bupa img.bupa{height:18px}
+}
+@media(min-width:901px) and (max-width:1023px){
+  .hero-split{grid-template-columns:minmax(0,1fr) 250px;column-gap:28px}
+  .hero-photo{width:240px}
+  .hero-creds .creds-strip{gap:10px}
+}
 .page-section{padding:80px 0}
 .page-section.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .page-section h2{margin-bottom:18px}
