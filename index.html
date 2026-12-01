@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dr Tanveer Chohan | Consultant Dermatologist Birmingham, Solihull &amp; Shrewsbury</title>
-<meta name="description" content="Consultant-led dermatology, laser and aesthetic clinic with Dr Tanveer Chohan, Consultant Dermatologist on the GMC Specialist Register. Clinics in Birmingham, Solihull and Shrewsbury.">
+<title>Private Dermatologist in Birmingham, Solihull &amp; Shrewsbury | Dr Tanveer Chohan</title>
+<meta name="description" content="Private Consultant Dermatologist Dr Tanveer Chohan: skin, hair, mole and laser treatment for adults and children in Birmingham, Solihull and Shrewsbury.">
 <meta name="author" content="TSC Skin">
 <link rel="canonical" href="https://tscskin.com/">
 <!-- Structured data: helps Google understand who Dr Chohan is and where he consults -->
@@ -20,7 +20,7 @@
    "url": "https://tscskin.com/",
    "logo": "https://tscskin.com/images/tsc-logo-nav-blue.png",
    "image": "https://tscskin.com/images/share-card.png",
-   "description": "Consultant-led dermatology, laser and aesthetic clinic with Dr Tanveer Chohan, Consultant Dermatologist on the GMC Specialist Register. Clinics in Birmingham, Solihull and Shrewsbury, plus video consultations.",
+   "description": "Private Consultant Dermatologist Dr Tanveer Chohan: skin, hair, mole and laser treatment for adults and children in Birmingham, Solihull and Shrewsbury.",
    "telephone": "+44 333 090 9353",
    "email": "enquiry@tscskin.com",
    "medicalSpecialty": "https://schema.org/Dermatology",
@@ -97,6 +97,33 @@
     "https://www.instagram.com/the.skinguy",
     "https://www.tiktok.com/@the.skinguy",
     "https://www.youtube.com/@the.skinguyy"
+   ],
+   "availableService": [
+    {
+     "@type": "MedicalTest",
+     "name": "Mole check and skin cancer screening",
+     "url": "https://tscskin.com/mole-checks-and-removal"
+    },
+    {
+     "@type": "MedicalProcedure",
+     "name": "Cyst and lipoma removal",
+     "url": "https://tscskin.com/cyst-and-lipoma-removal"
+    },
+    {
+     "@type": "MedicalTherapy",
+     "name": "Hyperhidrosis (excessive sweating) treatment",
+     "url": "https://tscskin.com/hyperhidrosis"
+    },
+    {
+     "@type": "MedicalProcedure",
+     "name": "Steroid injections for hair loss",
+     "url": "https://tscskin.com/steroid-injections-for-hair-loss"
+    },
+    {
+     "@type": "MedicalProcedure",
+     "name": "Port wine stain laser treatment",
+     "url": "https://tscskin.com/port-wine-stains"
+    }
    ]
   },
   {
@@ -123,7 +150,11 @@
     "Skin cancer screening",
     "Mole checks",
     "Skin lesion removal",
-    "Hair loss"
+    "Hair loss",
+    "Hyperhidrosis",
+    "Port wine stains",
+    "Alopecia areata",
+    "Cyst and lipoma removal"
    ],
    "memberOf": {
     "@type": "Organization",
@@ -179,6 +210,7 @@
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9X5MXCHZ3C"></script>
 
+<link rel="preload" as="image" href="images/hero-poster.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
@@ -369,11 +401,11 @@ header{
 
 
 
-.hero h1{
+.hero .hero-slogan{
   font-family:var(--display);font-weight:400;
   font-size:clamp(46px,7vw,92px);line-height:1.08;letter-spacing:.005em;
 }
-.hero h1 .alt{color:var(--accent)}
+.hero .hero-slogan .alt{color:var(--accent)}
 .hero-lede{margin-top:24px;max-width:600px;font-size:18px;color:var(--ink-soft)}
 .hero-lede strong{font-weight:600;color:var(--ink)}
 .hero-cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
@@ -480,7 +512,7 @@ a.svc-img{display:block}
   .foot-social a{width:44px;height:44px}
   .creds-strip{max-width:340px;margin-left:auto;margin-right:auto}
   h2{font-size:clamp(27px,7vw,34px)}
-  .hero h1{font-size:clamp(40px,11vw,58px)}
+  .hero .hero-slogan{font-size:clamp(40px,11vw,58px)}
 }
 .founder-post{font-family:var(--display);font-weight:400;font-size:23px;
   letter-spacing:.01em;color:#BFD3E2;display:inline-block;margin-left:6px;white-space:nowrap}
@@ -717,8 +749,8 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
       linear-gradient(90deg, rgba(23,34,44,.68) 0%, rgba(23,34,44,.34) 55%, rgba(23,34,44,.05) 100%);
   }
   .hero .eyebrow{color:var(--t1)}
-  .hero h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.35)}
-  .hero h1 .alt{color:var(--t1)}
+  .hero .hero-slogan{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+  .hero .hero-slogan .alt{color:var(--t1)}
   .hero-lede{color:#F0F4F7;text-shadow:0 1px 14px rgba(0,0,0,.55)}
   .hero-lede strong{color:#fff}
   .hero .btn{background:var(--accent);border-color:var(--accent);
@@ -808,9 +840,9 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
   <div class="hero-scrim" aria-hidden="true"></div>
   <span class="hero-cue" aria-hidden="true"></span>
   <div class="wrap">
-    <span class="eyebrow">Consultant dermatologist in Birmingham, Solihull &amp; Shrewsbury</span>
+    <h1 class="eyebrow">Consultant dermatologist in Birmingham, Solihull &amp; Shrewsbury</h1>
     <div class="tonebar" aria-hidden="true"></div>
-    <h1>Your Skin.<br><span class="alt">Our Specialty.</span></h1>
+    <p class="hero-slogan">Your Skin.<br><span class="alt">Our Specialty.</span></p>
     <p class="hero-lede">Every consultation is with a <strong>Consultant Dermatologist on the GMC Specialist Register</strong> &mdash; the UK's highest standard of specialist training in skin, hair and nails.</p>
     <div class="hero-cta">
       <a class="btn" href="#contact">Book a consultation <span class="arr">&rarr;</span></a>

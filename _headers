@@ -1,0 +1,5 @@
+# Let browsers keep images and videos for a week, so repeat visits load faster.
+/images/*
+  Cache-Control: public, max-age=604800
+/videos/*
+  Cache-Control: public, max-age=604800
