@@ -1841,11 +1841,13 @@ document.querySelectorAll('input[name="completedBy"]').forEach(r =>
       r.value !== "Myself" && r.checked ? "block" : "none";
   }));
 
-/* Show insurer dropdown only for private insurance */
+/* Show insurer dropdown only for private insurance. Choosing self-funded
+   clears any insurer picked earlier, so the enquiry can't say both. */
 document.querySelectorAll('input[name="funding"]').forEach(r =>
   r.addEventListener("change", () => {
-    document.getElementById("insurerField").style.display =
-      r.value === "Private insurance" && r.checked ? "block" : "none";
+    const insured = r.value === "Private insurance" && r.checked;
+    document.getElementById("insurerField").style.display = insured ? "block" : "none";
+    if (!insured) document.getElementById("fInsurer").value = "";
   }));
 
 /* Mobile menu */
@@ -2139,21 +2141,31 @@ enqForm.addEventListener("submit", async e => {
   const pref = [document.getElementById("prefPhone").checked ? "Phone" : "",
                 document.getElementById("prefEmail").checked ? "Email" : ""]
                .filter(Boolean).join(" & ");
+  /* Only send answers that apply to the patient's final choices. Hidden questions
+     keep their old answers if someone changes their mind, so they're ignored here. */
+  const ageNow = document.getElementById("fAge").value.trim();
+  const isMinorNow = ageNow !== "" && Number(ageNow) < 18;
+  const completedBy = isMinorNow
+    ? ((document.querySelector('input[name="completedBy"]:checked') || {}).value || "Myself")
+    : "Myself";
+  const onBehalf = completedBy !== "Myself";
+  const fundingChoice = document.querySelector('input[name="funding"]:checked').value;
+  const insured = fundingChoice === "Private insurance";
   const data = {
     clinic: (document.querySelector('input[name="clinic"]:checked') || {}).value || "",
     title: document.getElementById("fTitle").value,
     first_name: document.getElementById("fFirst").value.trim(),
     last_name: document.getElementById("fLast").value.trim(),
     age: document.getElementById("fAge").value.trim(),
-    completed_by: (document.querySelector('input[name="completedBy"]:checked') || {}).value || "Myself",
-    enquirer_name: document.getElementById("fGuardian").value.trim() || "n/a",
-    relationship_to_patient: document.getElementById("fRelationship").value || "n/a",
+    completed_by: completedBy,
+    enquirer_name: onBehalf ? document.getElementById("fGuardian").value.trim() : "n/a",
+    relationship_to_patient: onBehalf ? document.getElementById("fRelationship").value : "n/a",
     email: document.getElementById("fEmail").value.trim(),
     phone: document.getElementById("fPhone").value.trim(),
     contact_preference: pref,
     reason: document.getElementById("fReason").value,
-    funding: document.querySelector('input[name="funding"]:checked').value,
-    insurer: document.getElementById("fInsurer").value || "n/a",
+    funding: fundingChoice,
+    insurer: insured ? document.getElementById("fInsurer").value : "n/a (self-funded)",
     message: document.getElementById("fMsg").value.trim(),
     heard_about: heard === "Other" ? `Other: ${heardOther}` : heard,
     marketing_opt_in: document.getElementById("fMarketing").checked ? "Yes" : "No",
