@@ -1309,12 +1309,12 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
         </div>
         <p class="ferror" id="errHeard">Please tell us how you heard about us.</p>
         <div class="field">
-          <label class="check consent"><input type="checkbox" id="fTerms">
-            <span>I agree to the <a href='/terms' rel='noopener' target='_blank'>terms &amp; conditions</a> and have read the <a href='/privacy' rel='noopener' target='_blank'>privacy notice</a>. <span class="req">*</span></span></label>
+          <label class="check consent"><input type="checkbox" id="fNoMarketing">
+            <span>We&rsquo;d like to send you expert skin tips from TSC Skin, seasonal skin health advice, new treatment news and exclusive patient offers. <strong>Please tick if you would not like to hear from us.</strong> You can unsubscribe at any time.</span></label>
         </div>
         <div class="field">
-          <label class="check consent"><input type="checkbox" id="fMarketing">
-            <span>I would like to receive expert skin tips from TSC Skin, seasonal skin health advice, new treatment news and exclusive patient offers. Unsubscribe at any time.</span></label>
+          <label class="check consent"><input type="checkbox" id="fTerms">
+            <span>I agree to the <a href='/terms' rel='noopener' target='_blank'>terms &amp; conditions</a> and have read the <a href='/privacy' rel='noopener' target='_blank'>privacy notice</a>. <span class="req">*</span></span></label>
         </div>
         <p class="ferror" id="err4">Please accept the terms &amp; conditions to send your enquiry.</p>
         <p class="ferror" id="err5"></p>
@@ -2159,7 +2159,10 @@ enqForm.addEventListener("submit", async e => {
     insurer: insured ? document.getElementById("fInsurer").value : "n/a (self-funded)",
     message: document.getElementById("fMsg").value.trim(),
     heard_about: heard === "Other" ? `Other: ${heardOther}` : heard,
-    marketing_opt_in: document.getElementById("fMarketing").checked ? "Yes" : "No",
+    /* Marketing is opt-out on the booking form (soft opt-in). We never market to under-18s,
+       so a young person filling in the form themselves is never added. */
+    marketing_opt_in: document.getElementById("fNoMarketing").checked ? "No (ticked opt-out)"
+      : (isMinorNow && !onBehalf) ? "No (patient under 18)" : "Yes (did not opt out)",
     terms_accepted: "Yes",
   };
 
