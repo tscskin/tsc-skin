@@ -1240,7 +1240,8 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
         <div class="field"><label for="fEmail">Email address <span class="req">*</span></label>
           <input type="email" id="fEmail" name="email" autocomplete="email" placeholder="you@example.com"></div>
         <div class="field"><label for="fPhone">Contact number <span class="req">*</span></label>
-          <input type="tel" id="fPhone" name="phone" autocomplete="tel" placeholder="e.g. 07123 456789 or +44 7123 456789"></div>
+          <input type="tel" id="fPhone" name="phone" autocomplete="tel" placeholder="e.g. 07123 456789 or +44 7123 456789">
+          <div class="hint">We may contact you by WhatsApp on this number to confirm your booking.</div></div>
         <div class="field"><label>How would you prefer to be contacted? <span class="req">*</span></label>
           <div class="checkrow">
             <label class="check"><input type="checkbox" id="prefPhone"> Phone</label>
@@ -2162,6 +2163,7 @@ enqForm.addEventListener("submit", async e => {
     relationship_to_patient: onBehalf ? document.getElementById("fRelationship").value : "n/a",
     email: document.getElementById("fEmail").value.trim(),
     phone: document.getElementById("fPhone").value.trim(),
+    whatsapp_reply_link: whatsappLink(document.getElementById("fPhone").value, document.getElementById("fFirst").value.trim()),
     contact_preference: pref,
     reason: document.getElementById("fReason").value,
     funding: fundingChoice,
@@ -2215,6 +2217,21 @@ enqForm.addEventListener("submit", async e => {
   window.location.href = mailtoLink(data);
   showEnqSuccess();
 });
+
+/* A tap-to-WhatsApp link for the enquiry email, so the practice can open a chat
+   with the patient in one tap. Only UK mobiles (07...) and international numbers
+   get a link; landlines can't use WhatsApp. */
+function whatsappLink(rawPhone, firstName){
+  let p = (rawPhone || "").replace(/[^0-9+]/g, "");
+  if (p.startsWith("+")) p = p.slice(1);
+  else if (p.startsWith("00")) p = p.slice(2);
+  else if (p.startsWith("07")) p = "44" + p.slice(1);
+  else if (p.startsWith("0")) return "n/a (not a mobile number)";
+  if (p.startsWith("44") && !p.startsWith("447")) return "n/a (not a mobile number)";
+  if (!/^\d{10,15}$/.test(p)) return "n/a";
+  const hello = `Hello${firstName ? " " + firstName : ""}, this is TSC Skin, Dr Tanveer Chohan's practice, following up your enquiry.`;
+  return `https://wa.me/${p}?text=${encodeURIComponent(hello).replace(/'/g, "%27")}`;
+}
 
 /* Builds a pre-filled email as a fallback route */
 function mailtoLink(data){
