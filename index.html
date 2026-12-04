@@ -2218,7 +2218,10 @@ function whatsappLink(rawPhone, firstName){
   else if (p.startsWith("0")) return "n/a (not a mobile number)";
   if (p.startsWith("44") && !p.startsWith("447")) return "n/a (not a mobile number)";
   if (!/^\d{10,15}$/.test(p)) return "n/a";
-  const hello = `Hello${firstName ? " " + firstName : ""}, this is TSC Skin, Dr Tanveer Chohan's practice, following up your enquiry.`;
+  const hello = `Hello${firstName ? " " + firstName : ""}, this is TSC Skin, Dr Tanveer Chohan's practice, following up on your enquiry.\n` +
+                `We can book you in on ....\n` +
+                `Best Wishes,\n` +
+                `The TSC Skin Admin Team`;
   return `https://wa.me/${p}?text=${encodeURIComponent(hello).replace(/'/g, "%27")}`;
 }
 
