@@ -1241,14 +1241,8 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
           <input type="email" id="fEmail" name="email" autocomplete="email" placeholder="you@example.com"></div>
         <div class="field"><label for="fPhone">Contact number <span class="req">*</span></label>
           <input type="tel" id="fPhone" name="phone" autocomplete="tel" placeholder="e.g. 07123 456789 or +44 7123 456789">
-          <div class="hint">We&rsquo;ll contact you by phone or email to confirm your booking, and may also message you on WhatsApp on this number.</div></div>
-        <div class="field"><label>How would you prefer to be contacted? <span class="req">*</span></label>
-          <div class="checkrow">
-            <label class="check"><input type="checkbox" id="prefPhone"> Phone</label>
-            <label class="check"><input type="checkbox" id="prefEmail"> Email</label>
-          </div>
-          <div class="hint">Tick both if either suits you.</div></div>
-        <p class="ferror" id="err2">Please give your email, contact number and contact preference to continue.</p>
+          <div class="hint">We will contact you via phone, email or WhatsApp to confirm your booking.</div></div>
+        <p class="ferror" id="err2">Please give your email and contact number to continue.</p>
         <p class="ferror" id="err2b">Please check your contact number &mdash; it doesn't look quite right.</p>
         <div class="fnav"><button type="button" class="fback" data-back="2">&larr; Back</button>
           <button type="button" class="btn" data-next="4">Next <span class="arr">&rarr;</span></button></div>
@@ -2100,8 +2094,7 @@ document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click"
   if (next === 4){
     const email = document.getElementById("fEmail").value.trim();
     const phoneRaw = document.getElementById("fPhone").value.trim();
-    const ok = email && email.includes("@") && phoneRaw
-      && (document.getElementById("prefPhone").checked || document.getElementById("prefEmail").checked);
+    const ok = email && email.includes("@") && phoneRaw;
     if (!ok){ document.getElementById("err2").classList.add("show"); return; }
     const validChars = /^[0-9+\-()\s]+$/.test(phoneRaw);
     const digitCount = (phoneRaw.match(/\d/g) || []).length;
@@ -2139,9 +2132,6 @@ enqForm.addEventListener("submit", async e => {
     document.getElementById("err4").classList.add("show"); return;
   }
   const submitBtn = enqForm.querySelector('button[type="submit"]');
-  const pref = [document.getElementById("prefPhone").checked ? "Phone" : "",
-                document.getElementById("prefEmail").checked ? "Email" : ""]
-               .filter(Boolean).join(" & ");
   /* Only send answers that apply to the patient's final choices. Hidden questions
      keep their old answers if someone changes their mind, so they're ignored here. */
   const ageNow = document.getElementById("fAge").value.trim();
@@ -2164,7 +2154,6 @@ enqForm.addEventListener("submit", async e => {
     email: document.getElementById("fEmail").value.trim(),
     phone: document.getElementById("fPhone").value.trim(),
     whatsapp_reply_link: whatsappLink(document.getElementById("fPhone").value, document.getElementById("fFirst").value.trim()),
-    contact_preference: pref,
     reason: document.getElementById("fReason").value,
     funding: fundingChoice,
     insurer: insured ? document.getElementById("fInsurer").value : "n/a (self-funded)",
@@ -2229,14 +2218,17 @@ function whatsappLink(rawPhone, firstName){
   else if (p.startsWith("0")) return "n/a (not a mobile number)";
   if (p.startsWith("44") && !p.startsWith("447")) return "n/a (not a mobile number)";
   if (!/^\d{10,15}$/.test(p)) return "n/a";
-  const hello = `Hello${firstName ? " " + firstName : ""}, this is TSC Skin, Dr Tanveer Chohan's practice, following up your enquiry.`;
+  const hello = `Hello${firstName ? " " + firstName : ""}, this is TSC Skin, Dr Tanveer Chohan's practice, following up on your enquiry.\n` +
+                `We can book you in on ....\n` +
+                `Best Wishes,\n` +
+                `The TSC Skin Admin Team`;
   return `https://wa.me/${p}?text=${encodeURIComponent(hello).replace(/'/g, "%27")}`;
 }
 
 /* Builds a pre-filled email as a fallback route */
 function mailtoLink(data){
   const body = encodeURIComponent(
-    `Clinic: ${data.clinic}\nName: ${data.title} ${data.first_name} ${data.last_name}\nAge: ${data.age}\nCompleted by: ${data.completed_by}\nEnquirer: ${data.enquirer_name} (${data.relationship_to_patient})\nEmail: ${data.email}\nPhone: ${data.phone}\nPreferred contact: ${data.contact_preference}\nReason: ${data.reason}\nFunding: ${data.funding}\nInsurer: ${data.insurer}\nMarketing opt-in: ${data.marketing_opt_in}\n\n${data.message}`);
+    `Clinic: ${data.clinic}\nName: ${data.title} ${data.first_name} ${data.last_name}\nAge: ${data.age}\nCompleted by: ${data.completed_by}\nEnquirer: ${data.enquirer_name} (${data.relationship_to_patient})\nEmail: ${data.email}\nPhone: ${data.phone}\nReason: ${data.reason}\nFunding: ${data.funding}\nInsurer: ${data.insurer}\nMarketing opt-in: ${data.marketing_opt_in}\n\n${data.message}`);
   return `mailto:${SITE.email}?subject=${encodeURIComponent("New enquiry — " + data.first_name + " " + data.last_name)}&body=${body}`;
 }
 
