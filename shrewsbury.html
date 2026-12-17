@@ -85,7 +85,7 @@
     "longitude": -2.745325
    },
    "isAcceptingNewPatients": true,
-   "paymentAccepted": "Self-pay, Bupa",
+   "paymentAccepted": "Self-pay, Bupa, WPA, Healix",
    "availableService": [
     {
      "@type": "MedicalProcedure",
@@ -1062,7 +1062,7 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
       </details>
       <details>
         <summary>Can I use my health insurance?</summary>
-        <p>Yes, if you're insured with Bupa. Dr Chohan is a Bupa Platinum consultant. Please check that your policy covers the consultation before your appointment. With another insurer, you can book a video consultation instead.</p>
+        <p>Yes, if you're insured with Bupa, WPA or Healix, for face-to-face or video consultations. Dr Chohan is a Bupa Platinum consultant. Please check that your policy covers the consultation before your appointment. With another insurer, please check with them before booking whether they will cover you. If they won't, you're welcome to be seen as a self-paying patient.</p>
       </details>
       <details>
         <summary>Do you see children?</summary>
@@ -1125,6 +1125,7 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
     <div class="foot-links">
       <a href='/terms'>Terms &amp; conditions</a>
       <a href='/privacy'>Privacy notice</a>
+      <a href="#cookie-settings" id="cookieSettings">Cookie settings</a>
     </div>
     <div>&copy; 2026 TSC Skin. All rights reserved.</div>
   </div>
@@ -1148,8 +1149,27 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
   document.getElementById("cookieReject").addEventListener("click", () => {
     save("rejected");
     if (typeof gtag === "function") gtag('consent','update',{ 'analytics_storage':'denied' });
+    clearAnalyticsCookies();
     banner.classList.remove("show");
   });
+
+  /* Saying no after saying yes: remove any Google Analytics cookies already set */
+  function clearAnalyticsCookies(){
+    const host = location.hostname.replace(/^www\./, "");
+    document.cookie.split(";").map(c => c.split("=")[0].trim()).filter(n => /^_ga/.test(n)).forEach(n =>
+      ["", "; domain=" + host, "; domain=." + host].forEach(d => {
+        document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d; }));
+  }
+
+  /* "Cookie settings" in the footer reopens the banner so a choice can be changed.
+     The terms and privacy pages link here as /#cookie-settings */
+  function openCookieSettings(){
+    banner.classList.add("show");
+    document.getElementById("cookieReject").focus();
+  }
+  document.getElementById("cookieSettings").addEventListener("click", e => {
+    e.preventDefault(); openCookieSettings(); });
+  if (location.hash === "#cookie-settings") openCookieSettings();
 })();
 
 /* Mobile menu */
