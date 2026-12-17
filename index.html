@@ -1352,6 +1352,7 @@ footer{background:var(--ink);color:#B7B1A8;padding:56px 0 40px;font-size:14px}
     <div class="foot-links">
       <a href='/terms'>Terms &amp; conditions</a>
       <a href='/privacy'>Privacy notice</a>
+      <a href="#cookie-settings" id="cookieSettings">Cookie settings</a>
     </div>
     <div id="footLine"><!--pre-->© 2026 TSC Skin. All rights reserved.<!--/pre--></div>
   </div>
@@ -1808,8 +1809,27 @@ document.getElementById("footLine").textContent = SITE.footer;
   document.getElementById("cookieReject").addEventListener("click", () => {
     save("rejected");
     if (typeof gtag === "function") gtag('consent','update',{ 'analytics_storage':'denied' });
+    clearAnalyticsCookies();
     banner.classList.remove("show");
   });
+
+  /* Saying no after saying yes: remove any Google Analytics cookies already set */
+  function clearAnalyticsCookies(){
+    const host = location.hostname.replace(/^www\./, "");
+    document.cookie.split(";").map(c => c.split("=")[0].trim()).filter(n => /^_ga/.test(n)).forEach(n =>
+      ["", "; domain=" + host, "; domain=." + host].forEach(d => {
+        document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d; }));
+  }
+
+  /* "Cookie settings" in the footer reopens the banner so a choice can be changed.
+     The terms and privacy pages link here as /#cookie-settings */
+  function openCookieSettings(){
+    banner.classList.add("show");
+    document.getElementById("cookieReject").focus();
+  }
+  document.getElementById("cookieSettings").addEventListener("click", e => {
+    e.preventDefault(); openCookieSettings(); });
+  if (location.hash === "#cookie-settings") openCookieSettings();
 })();
 
 /* ---------- Enquiry modal ---------- */
@@ -1933,9 +1953,12 @@ document.querySelectorAll('input[name="clinic"]').forEach(r =>
   r.addEventListener("change", syncVirtualNote));
 
 /* Funding rules by clinic: Birmingham sees self-paying patients only;
-   Solihull and Shrewsbury see self-paying and Bupa-insured patients;
-   video consultations are open to everyone. If the choices don't match,
-   a short note explains the options. It never stops the enquiry being sent. */
+   Solihull and Shrewsbury see self-paying patients and those insured with a
+   recognised insurer, face to face or by video. If the choices don't match,
+   a short note explains the options. It never stops the enquiry being sent.
+   When another insurer recognises Dr Chohan, add it to RECOGNISED_INSURERS
+   and to the wording below. */
+const RECOGNISED_INSURERS = ["Bupa", "WPA", "Healix"];
 const fundingNote = document.getElementById("fundingNote");
 function syncFundingNote(){
   const clinic = (document.querySelector('input[name="clinic"]:checked') || {}).value || "";
@@ -1944,13 +1967,16 @@ function syncFundingNote(){
   const town = clinic.split(" — ")[0];
   let note = "";
   if (funding === "Private insurance"){
+    const unrecognised = insurer && !RECOGNISED_INSURERS.includes(insurer);
     if (town === "Birmingham"){
-      note = "Our Birmingham clinic sees self-paying patients only. To use your insurance, " +
-             "please go back to the first step and choose a video consultation, " +
-             "or Solihull or Shrewsbury if you're insured with Bupa.";
-    } else if ((town === "Solihull" || town === "Shrewsbury") && insurer && insurer !== "Bupa"){
-      note = `In ${town}, Dr Chohan sees self-paying and Bupa-insured patients. ` +
-             "With another insurer, please go back to the first step and choose a video consultation.";
+      note = "Our Birmingham clinic sees self-paying patients only. ";
+      if (!unrecognised) note += "To use your insurance, please go back to the first step and choose " +
+             "Solihull, Shrewsbury or a video consultation.";
+    }
+    if (unrecognised){
+      note += "Dr Chohan is currently recognised by Bupa, WPA and Healix. With another insurer, " +
+              "please check with them before booking whether they will cover your appointment. " +
+              "If they won't, you're welcome to be seen as a self-paying patient.";
     }
   }
   const wasShown = fundingNote.classList.contains("show");
